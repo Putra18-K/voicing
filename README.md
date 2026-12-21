@@ -9,7 +9,6 @@
     <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
     <img src="https://img.shields.io/badge/FastAPI-Python_3.11+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
     <img src="https://img.shields.io/badge/SQLite-WAL_Mode-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
-    <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
   </p>
 
   <p>
@@ -140,7 +139,6 @@ voicing/
 │   └── src/              # React components, API client, audio engine, types
 ├── desktop/              # Windows silent launcher, installer, uninstaller, .ico
 ├── DESIGN.md             # Color system, layer structure, and data model notes
-├── LICENSE               # MIT License
 └── start-voicing.bat     # One-click Windows starter script
 ```
 
@@ -207,7 +205,3 @@ All user data stays strictly on your laptop and is excluded from Git via `.gitig
 - Uploaded practice audio: `backend/uploads/`
 - Cached TTS audio: `backend/cache/`
 - Environment secrets: `.env`
-
-## License
-
-Released under the [MIT License](LICENSE).
