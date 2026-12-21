@@ -1,0 +1,17 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/cache/
+backend/uploads/
+.env
+*.log
+.agents/
+docs/

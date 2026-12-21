@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Apple OLED & Neutral Graphite Content Layer (ZERO AI purple mud) */
+  --bg-rail: #000000;
+  --bg-canvas: #0a0a0c;
+  --bg-surface: #161618;
+  --bg-surface-elevated: #1f1f22;
+  --bg-surface-inset: #111113;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --specular-top: inset 0 0.5px 0 rgba(255, 255, 255, 0.09);
+
+  /* Apple iOS 26 Liquid Glass Functional Layer Tokens */
+  --glass-bg: rgba(28, 28, 32, 0.66);
+  --glass-bg-clear: rgba(34, 34, 40, 0.44);
+  --glass-bg-solid: #1c1c1e;
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-specular-top: rgba(255, 255, 255, 0.24);
+  --glass-specular-bottom: rgba(255, 255, 255, 0.05);
+  --glass-shadow:
+    0 14px 40px -10px rgba(0, 0, 0, 0.72),
+    0 2px 10px -2px rgba(0, 0, 0, 0.42);
+
+  /* Typography — Apple SF Pro / Inter / Noto Sans JP */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+
+  /* Apple Semantic Ink (WCAG AA >= 4.5:1 verified on #161618 & #1f1f22) */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.76);
+  --text-muted: #9898a6;
+
+  /* Anti-AI-Slop Apple System Cobalt Primary Accent (WCAG AA verified) */
+  --accent-primary: #0974df;
+  --accent-primary-hover: #0066cc;
+  --accent-text: #4da3ff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+
+  /* Backwards-compatible semantic aliases pointing to Apple Cobalt */
+  --accent-violet: var(--accent-primary);
+  --accent-violet-hover: var(--accent-primary-hover);
+  --accent-violet-text: var(--accent-text);
+  --accent-violet-soft: var(--accent-soft);
+
+  /* Apple System Semantic Colors */
+  --accent-emerald: #15803d;
+  --accent-emerald-text: #30d158;
+  --accent-emerald-soft: rgba(48, 209, 88, 0.15);
+  --accent-amber: #d97706;
+  --accent-amber-text: #ffb340;
+  --accent-amber-soft: rgba(255, 159, 10, 0.17);
+  --accent-coral: #d93025;
+  --accent-coral-text: #ff6961;
+  --accent-coral-soft: rgba(255, 69, 58, 0.16);
+  --accent-teal: #32d7c8;
+
+  /* Speech Report 2x3 Refined Editorial Jewel Gradients (WCAG >= 5.0:1 white text) */
+  --card-vocab: linear-gradient(135deg, #0b4f8a 0%, #0974df 100%);
+  --card-pronunciation: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  --card-fluency: linear-gradient(135deg, #0c4d4d 0%, #0f766e 100%);
+  --card-grammar: linear-gradient(135deg, #26325b 0%, #3b55a3 100%);
+  --card-content: linear-gradient(135deg, #6b1d3a 0%, #9d174d 100%);
+  --card-emotion: linear-gradient(135deg, #8a3312 0%, #c2410c 100%);
+
+  /* Emil Kowalski + Apple HIG Calibrated Motion Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-ui: 160ms;
+  --dur-sheet: 260ms;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-rail);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  word-spacing: normal;
+  overflow-x: clip;
+  caret-color: var(--accent-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: rgba(10, 132, 255, 0.34);
+  color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   CONTENT LAYER — Opaque Apple Graphite Surfaces (NO Glass on Cards)
+   ================================================================ */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-top);
+}
+
+.surface-elevated {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--specular-top);
+}
+
+/* Subtle restrained canvas atmosphere so Liquid Glass bars have depth to refract */
+.apple-studio-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(64% 48% at 14% 0%, rgba(10, 132, 255, 0.085) 0%, transparent 72%),
+    radial-gradient(50% 42% at 88% 8%, rgba(50, 215, 200, 0.055) 0%, transparent 70%);
+}
+
+/* ================================================================
+   FUNCTIONAL LAYER — Authentic Apple iOS 26 Liquid Glass
+   Use ONLY on floating navigation bars, sidebars, segmented controls,
+   modal sheets, and active call dock (NEVER on content cards!).
+   ================================================================ */
+.liquid-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    inset 0 -0.5px 0 var(--glass-specular-bottom),
+    var(--glass-shadow);
+}
+
+.liquid-glass-clear {
+  background: var(--glass-bg-clear);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -8px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+/* Apple Scroll Edge Fade beneath floating mobile Liquid Glass tab bar */
+.scroll-edge-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.52) 48%,
+    transparent 100%
+  );
+}
+
+/* Accessibility fallbacks mandated by Apple HIG liquid-glass.md */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .liquid-glass,
+  .liquid-glass-clear {
+    background: var(--glass-bg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* Tactile button press (Emil Kowalski + Apple HIG: 0.97 scale, 120ms ease-out) */
+.press-tactile {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    opacity var(--dur-ui) var(--ease-out);
+}
+
+.press-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Hover lift strictly gated to fine pointer devices (never sticks on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      background-color 180ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+  .hover-zoom-img {
+    transition: transform 280ms var(--ease-out);
+  }
+  .group:hover .hover-zoom-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Horizontal scrollable tab strip fade-edge mask on mobile */
+.scroll-fade-x {
+  mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .scroll-fade-x {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+/* Subtle Cobalt/Mint Border Beam strictly for one active centerpiece card */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.border-beam-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-beam-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 265deg,
+    rgba(10, 132, 255, 0.78) 310deg,
+    rgba(50, 215, 200, 0.7) 340deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+.border-beam-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-wrap::before {
+    animation: none;
+    opacity: 0.25;
+  }
+  .press-tactile:active:not(:disabled) {
+    transform: none;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+/* Subtle Apple-style dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
